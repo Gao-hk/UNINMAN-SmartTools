@@ -30,6 +30,7 @@ protected:
 
 	DECLARE_MESSAGE_MAP()
 public:
+	CComboBox comboMenuList;
 //	afx_msg void OnClickedPage5devauthbtn();
 	afx_msg void initSetFuncPage();
 	afx_msg boolean SKF_DevAuth(CString authKey);
@@ -43,4 +44,9 @@ public:
 	afx_msg void ClearMCC_IP_POOL();
 	afx_msg void OnBnClickedpage5fillclearoriginalmccip();
 	afx_msg void OnBnClickedpage5clearmccip();
+	afx_msg void OnBnClickedpage5setmenu();
+	afx_msg void OnBnClickedpage5getmenu();
+	afx_msg void OnCbnSelchangecombomenu();
+	afx_msg void OnCbnDropdownCombomenu();
+	afx_msg void LoadMenuList();
 };

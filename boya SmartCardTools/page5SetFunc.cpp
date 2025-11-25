@@ -146,6 +146,8 @@ void page5SetFuncDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EDIT_SET_STARTID, edtSetStartID);	
 
 	DDX_Control(pDX, mccIpList, lstMccIp);
+
+	DDX_Control(pDX, IDC_comboMenu, comboMenuList);
 }
 
 
@@ -160,6 +162,11 @@ ON_BN_CLICKED(page5SetTimer, &page5SetFuncDlg::OnBnClickedpage5settimer)
 ON_BN_CLICKED(page5CloseTimer, &page5SetFuncDlg::OnBnClickedpage5closetimer)
 ON_BN_CLICKED(page5FillClearOriginalMCCIP, &page5SetFuncDlg::OnBnClickedpage5fillclearoriginalmccip)
 ON_BN_CLICKED(page5ClearMCCIP, &page5SetFuncDlg::OnBnClickedpage5clearmccip)
+ON_BN_CLICKED(page5setMenu, &page5SetFuncDlg::OnBnClickedpage5setmenu)
+ON_BN_CLICKED(page5getMenu, &page5SetFuncDlg::OnBnClickedpage5getmenu)
+
+ON_CBN_SELCHANGE(IDC_comboMenu, &page5SetFuncDlg::OnCbnSelchangecombomenu)
+ON_CBN_DROPDOWN(IDC_comboMenu, &page5SetFuncDlg::OnCbnDropdownCombomenu)
 END_MESSAGE_MAP()
 
 
@@ -1231,4 +1238,119 @@ void page5SetFuncDlg::OnBnClickedpage5clearmccip()
 	lstMccIp.ResetContent(); // 清空列表框
 
 	gFillOrClearOriginalFlag = FALSE;
+}
+
+#define MaxMenuNum 2
+CString MenuString[MaxMenuNum] = { "安芯卡" ,"SIF卡" };
+
+void page5SetFuncDlg::LoadMenuList()
+{
+	comboMenuList.ResetContent();
+
+	for (int i = 0; i < MaxMenuNum; i++)
+	{
+		comboMenuList.InsertString(-1, MenuString[i]);
+	}
+}
+
+void page5SetFuncDlg::OnCbnDropdownCombomenu()
+{
+	LoadMenuList();
+}
+
+
+void page5SetFuncDlg::OnCbnSelchangecombomenu()
+{
+	// 获取组合框控件的列表框中选中项的索引
+	//int nSel = comboMenuList.GetCurSel();
+}
+
+void page5SetFuncDlg::OnBnClickedpage5getmenu()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	LoadMenuList();
+
+	CString dispErrStr;
+	CString sAPDU;
+	byte APDU[1000];
+	byte Resp[1000];
+	DWORD APDULen = 0;
+	DWORD RespLen = 1000;
+
+	CSmartToolDlg* pDlg = (CSmartToolDlg*)GetParent()->GetParent();
+
+	//读取Menu类型APDU
+	sAPDU = "9901001501";
+	APDULen = pDlg->Reader.StrToHex(sAPDU, APDU);
+	RespLen = 256 + 2;
+	::memset(Resp, 0, RespLen);
+	if (!pDlg->Reader.Transmit(APDU, APDULen, Resp, RespLen))
+	{
+		MessageBox(pDlg->Reader.GetError());
+		return;
+	}
+	if (RespLen != 3)
+	{
+		MessageBox(_T("糟糕！\n\n读取Menu类型APDU执行失败！退出"));
+		return;
+	}
+	if (Resp[1] != 0x90)
+	{
+		dispErrStr.Format(_T("SW =0x%02X%02X\n\n糟糕！\n\n读取Menu类型APDU执行失败！退出"), Resp[0], Resp[1]);
+		MessageBox(dispErrStr);
+		return;
+	}
+
+	MessageBox(_T("恭喜您！\n\n读取Menu类型成功！退出"));
+
+	int nSel = Resp[0];
+	if (nSel >= MaxMenuNum)
+		nSel = 0;
+	comboMenuList.SetCurSel(nSel);
+}
+
+
+void page5SetFuncDlg::OnBnClickedpage5setmenu()
+{
+	int nSel = comboMenuList.GetCurSel();
+	if (nSel < 0)
+	{
+		MessageBox(_T("糟糕！\n\n还未选择菜单配置类型！退出"));
+		return;
+	}
+
+	CString dispErrStr;
+	CString sAPDU;
+	byte APDU[1000];
+	byte Resp[1000];
+	DWORD APDULen = 0;
+	DWORD RespLen = 1000;
+
+	CSmartToolDlg* pDlg = (CSmartToolDlg*)GetParent()->GetParent();
+
+	//设置Menu类型APDU
+	sAPDU = "9981150001";
+	APDULen = pDlg->Reader.StrToHex(sAPDU, APDU);
+	APDU[5] = nSel;
+	APDULen++;
+	RespLen = 256 + 2;
+	::memset(Resp, 0, RespLen);
+	if (!pDlg->Reader.Transmit(APDU, APDULen, Resp, RespLen))
+	{
+		MessageBox(pDlg->Reader.GetError());
+		return;
+	}
+	if (RespLen != 2)
+	{
+		MessageBox(_T("糟糕！\n\n设置Menu类型APDU执行失败！退出"));
+		return;
+	}
+	if (Resp[0] != 0x90)
+	{
+		dispErrStr.Format(_T("SW =0x%02X%02X\n\n糟糕！\n\n设置Menu类型APDU执行失败！退出"), Resp[0], Resp[1]);
+		MessageBox(dispErrStr);
+		return;
+	}
+
+	MessageBox(_T("恭喜您！\n\n设置Menu类型成功！退出"));
 }

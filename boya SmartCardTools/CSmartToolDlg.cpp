@@ -179,7 +179,7 @@ BOOL CSmartToolDlg::OnInitDialog()
 	m_tab.InsertItem(0, _T("APDU "));
 	m_tab.InsertItem(1, _T("CardInfo "));
 	//m_tab.InsertItem(2, _T("FileList "));
-	m_tab.InsertItem(2, _T("可选功能配置 "));
+	m_tab.InsertItem(2, _T("功能配置 "));
 	m_tab.InsertItem(3, _T("COS下载 "));
 	m_tab.InsertItem(4, _T("Applet管理 "));
 	m_tab.InsertItem(5, _T("Card OTA  "));

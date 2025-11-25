@@ -133,7 +133,7 @@
 #define IDC_STATIC_SENC                 1088
 #define IDC_STATIC_SMAC                 1089
 #define IDC_STATIC_DEK                  1090
-#define IDC_COMBO1                      1091
+#define IDC_comboMenu                   1091
 #define page4comboxAid                  1092
 #define IDC_STATIC_AID                  1093
 #define page4list                       1094
@@ -252,6 +252,8 @@
 #define IDC_EDIT_SET_STARTID            1215
 #define mccIpList                       1216
 #define IDC_CHECK_REPORT_CALL_ADRESS_SWITCH 1217
+#define page5setMenu                    1218
+#define page5getMenu                    1219
 #define IDC_EDIT_MCC_1                  1229
 #define IDC_EDIT_MCC_2                  1230
 #define IDC_EDIT_MCC_3                  1231
@@ -325,7 +327,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        181
 #define _APS_NEXT_COMMAND_VALUE         32835
-#define _APS_NEXT_CONTROL_VALUE         1216
+#define _APS_NEXT_CONTROL_VALUE         1219
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

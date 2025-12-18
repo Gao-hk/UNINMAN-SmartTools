@@ -474,7 +474,7 @@ boolean page3downloadDlg::MakeSmartCos2Bootloader(CString authKey)
 	pDlg->Reader.StrToHex(authKey, key);
 
 	//获取随机数
-	sAPDU = "1884000010";
+	sAPDU = "1984000010";
 	APDULen = pDlg->Reader.StrToHex(sAPDU, APDU);
 	RespLen = 256 + 2;
 	::memset(Resp, 0, RespLen);

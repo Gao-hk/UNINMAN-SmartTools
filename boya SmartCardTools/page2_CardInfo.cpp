@@ -80,6 +80,9 @@ void page2CardInfoDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, edtSHA_04, edtpcscSHA_04);
 	DDX_Control(pDX, edtSHA_05, edtpcscSHA_05);
 
+
+	DDX_Control(pDX, edtDomainName, edtpcscDN);
+
 	DDX_Control(pDX, edtCosVer, edtpcscCosVer);
 	DDX_Control(pDX, edtSn, edtpcscSn);
 	DDX_Control(pDX, edtStatus, edtpcscStatus);
@@ -87,17 +90,15 @@ void page2CardInfoDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, btnGetIP, btnpcscGetIP);
 	DDX_Control(pDX, btnSetIP, btnpcscSetIP);	
 
+	DDX_Control(pDX, btnGetDN, btnpcscGetDN);
+	DDX_Control(pDX, btnSetDN, btnpcscSetDN);
+
 	DDX_Control(pDX, edtCosIP, edtpcscCosIP);
 	DDX_Control(pDX, edtIP_11, edtpcscIP11);
 	DDX_Control(pDX, edtIP_12, edtpcscIP12);
 	DDX_Control(pDX, edtIP_13, edtpcscIP13);
 	DDX_Control(pDX, edtIP_14, edtpcscIP14);
 	DDX_Control(pDX, edtIP_15, edtpcscIP15);
-	DDX_Control(pDX, edtIP_21, edtpcscIP21);
-	DDX_Control(pDX, edtIP_22, edtpcscIP22);
-	DDX_Control(pDX, edtIP_23, edtpcscIP23);
-	DDX_Control(pDX, edtIP_24, edtpcscIP24);
-	DDX_Control(pDX, edtIP_25, edtpcscIP25);
 }
 
 
@@ -139,6 +140,9 @@ BEGIN_MESSAGE_MAP(page2CardInfoDlg, CDialogEx)
 	ON_BN_CLICKED(btnSetSHAList, &page2CardInfoDlg::OnBnClickedbtnsetshalist)
 	ON_BN_CLICKED(btnGetIP, &page2CardInfoDlg::OnBnClickedbtngetip)
 	ON_BN_CLICKED(btnSetIP, &page2CardInfoDlg::OnBnClickedbtnsetip)
+	ON_BN_CLICKED(btnSetDN, &page2CardInfoDlg::OnBnClickedbtnsetdn)
+	ON_BN_CLICKED(btnGetDN, &page2CardInfoDlg::OnBnClickedbtngetdn)
+	ON_BN_CLICKED(btnSetDN2, &page2CardInfoDlg::OnBnClickedbtnsetdn2)
 END_MESSAGE_MAP()
 
 
@@ -1565,11 +1569,6 @@ void page2CardInfoDlg::OnBnClickedbtngetip()
 	edtpcscIP13.SetWindowText(_T(""));
 	edtpcscIP14.SetWindowText(_T(""));
 	edtpcscIP15.SetWindowText(_T(""));
-	edtpcscIP21.SetWindowText(_T(""));
-	edtpcscIP22.SetWindowText(_T(""));
-	edtpcscIP23.SetWindowText(_T(""));
-	edtpcscIP24.SetWindowText(_T(""));
-	edtpcscIP25.SetWindowText(_T(""));
 	edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
 
 	CSmartToolDlg* pDlg = (CSmartToolDlg*)GetParent()->GetParent();
@@ -1766,6 +1765,211 @@ void page2CardInfoDlg::OnBnClickedbtnsetip()
 			return;
 		}
 		edtpcscStatus.SetWindowText(_T("恭喜您！ SetIP执行成功！"));
+		edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+	}
+	else
+	{
+		MessageBox(_T("对不起！\r\n当前卡片是：") + pDlg->gAtrCosType + _T("，不支持本页面操作！"));
+
+		edtpcscStatus.SetWindowText(_T("对不起！ 当前卡片是：") + pDlg->gAtrCosType + _T("，不支持本页面操作！"));
+		edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+	}
+}
+
+
+void page2CardInfoDlg::OnBnClickedbtnsetdn()
+{
+	CString strDN;
+
+	byte APDU[5 + 256];
+	byte Resp[256 + 2];
+	byte dnLen;
+	DWORD APDULen = 0;
+	DWORD RespLen = 256 + 2;
+	CString statusStr;
+
+	CSmartToolDlg* pDlg = (CSmartToolDlg*)GetParent()->GetParent();
+
+	edtpcscStatus.SetWindowText(_T(""));
+	edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+
+	//Get Card Type
+	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("boyaSIM"))
+		|| (pDlg->gAtrCosType == _T("boyaLOD"))
+		)
+	{
+		dnLen = edtpcscDN.GetWindowTextLength();
+		if ((5 > dnLen)|| (64 < dnLen))
+		{
+			MessageBox(_T("域名总长度为5~64！"));
+			return;
+		}
+
+		edtpcscDN.GetWindowText(strDN);
+
+		APDU[0] = 0x99;
+		APDU[1] = 0x81;
+		APDU[2] = 0x16;
+		APDU[3] = 0x01;
+		APDU[4] = dnLen;
+		memcpy(APDU + 5, strDN, APDU[4]);
+		APDULen = 5 + APDU[4];
+
+		RespLen = 256 + 2;
+		memset(Resp, 0, RespLen);
+		if (!pDlg->Reader.Transmit(APDU, APDULen, Resp, RespLen))
+		{
+			edtpcscStatus.SetWindowText(pDlg->Reader.GetError());
+			edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+			MessageBox(pDlg->Reader.GetError());
+			return;
+		}
+		if (Resp[0] != 0x90)
+		{
+			MessageBox(_T("执行SetDomainName失败！\r\nSW=") + pDlg->Reader.HexToStr(Resp, 2));
+			return;
+		}
+
+		MessageBox(_T("恭喜您！设置DomainName成功！"));
+
+		edtpcscStatus.SetWindowText(_T("恭喜您！ SetDomainName执行成功！"));
+		edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+	}
+	else
+	{
+		MessageBox(_T("对不起！\r\n当前卡片是：") + pDlg->gAtrCosType + _T("，不支持本页面操作！"));
+
+		edtpcscStatus.SetWindowText(_T("对不起！ 当前卡片是：") + pDlg->gAtrCosType + _T("，不支持本页面操作！"));
+		edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+	}
+}
+
+
+void page2CardInfoDlg::OnBnClickedbtngetdn()
+{
+	// TODO:  在此添加控件通知处理程序代码
+	CString sAPDU, sAPDU2;
+	byte APDU[5 + 256];
+	byte Resp[256 + 2];
+	byte readMacFlag = 0;
+	DWORD APDULen = 0;
+	DWORD RespLen = 256 + 2;
+	CString statusStr;
+	CString strVer, strVerDisp;
+
+	//清除上一次获取的信息
+	edtpcscDN.SetWindowText(_T(""));
+	edtpcscStatus.SetWindowText(_T(""));
+	edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+
+	CSmartToolDlg* pDlg = (CSmartToolDlg*)GetParent()->GetParent();
+
+
+	//Card Type
+	if ((pDlg->gAtrCosType == _T("boya_V2")) || (pDlg->gAtrCosType == _T("boyaSIM")))
+	{
+	}
+	else if (pDlg->gAtrCosType == _T("boyaLOD"))
+	{
+	}
+	else
+	{
+		edtpcscStatus.SetWindowText(_T("对不起！ 当前卡片是：") + pDlg->gAtrCosType + _T("，不支持本页面操作！"));
+		edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+		return;
+	}
+
+	//Get DN
+	sAPDU = "9901001600";
+	APDULen = pDlg->Reader.StrToHex(sAPDU, APDU);
+	RespLen = 256 + 2;
+	memset(Resp, 0, RespLen);
+	if (!pDlg->Reader.Transmit(APDU, APDULen, Resp, RespLen))
+	{
+		edtpcscStatus.SetWindowText(pDlg->Reader.GetError());
+		edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+		return;
+	}
+	if (Resp[0] != 0x61)
+	{
+		if ((Resp[0] == 0x69) && (Resp[1] == 0x85))	{
+			MessageBox(_T("对不起！卡中还未设置DomainName！"));
+		}
+		else {
+			MessageBox(_T("执行GetDomainName失败！\r\nSW=") + pDlg->Reader.HexToStr(Resp, 2));
+		}
+		return;
+	}
+	sAPDU = "19C0000000";
+	APDULen = pDlg->Reader.StrToHex(sAPDU, APDU);
+	APDU[4] = Resp[1];
+	RespLen = 256 + 2;
+	memset(Resp, 0, RespLen);
+	if (!pDlg->Reader.Transmit(APDU, APDULen, Resp, RespLen))
+	{
+		edtpcscStatus.SetWindowText(pDlg->Reader.GetError());
+		edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+		return;
+	}
+
+	MessageBox(_T("恭喜您！获取DomainName成功！"));
+
+	//edtpcscDN.SetWindowText(pDlg->Reader.HexToStr(Resp, RespLen-2));
+	edtpcscDN.SetWindowText((LPCTSTR)Resp);
+
+	edtpcscStatus.SetWindowText(_T("查询当前卡片DN信息成功！"));
+	edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+}
+
+
+void page2CardInfoDlg::OnBnClickedbtnsetdn2()
+{
+	CString strDN;
+
+	byte APDU[5 + 256];
+	byte Resp[256 + 2];
+	byte dnLen;
+	DWORD APDULen = 0;
+	DWORD RespLen = 256 + 2;
+	CString statusStr;
+
+	CSmartToolDlg* pDlg = (CSmartToolDlg*)GetParent()->GetParent();
+
+	edtpcscStatus.SetWindowText(_T(""));
+	edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+
+	//Get Card Type
+	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("boyaSIM"))
+		|| (pDlg->gAtrCosType == _T("boyaLOD"))
+		)
+	{
+		APDU[0] = 0x99;
+		APDU[1] = 0x81;
+		APDU[2] = 0x16;
+		APDU[3] = 0x00;
+		APDU[4] = 0x00;
+		APDULen = 5 + APDU[4];
+
+		RespLen = 256 + 2;
+		memset(Resp, 0, RespLen);
+		if (!pDlg->Reader.Transmit(APDU, APDULen, Resp, RespLen))
+		{
+			edtpcscStatus.SetWindowText(pDlg->Reader.GetError());
+			edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
+			MessageBox(pDlg->Reader.GetError());
+			return;
+		}
+		if (Resp[0] != 0x90)
+		{
+			MessageBox(_T("执行ClearDomainName失败！\r\nSW=") + pDlg->Reader.HexToStr(Resp, 2));
+			return;
+		}
+
+		MessageBox(_T("恭喜您！擦除DomainName成功！"));
+
+		edtpcscStatus.SetWindowText(_T("恭喜您！ ClearDomainName执行成功！"));
 		edtpcscStatus.PostMessage(WM_VSCROLL, SB_BOTTOM, 0);
 	}
 	else

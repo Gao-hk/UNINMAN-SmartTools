@@ -64,6 +64,8 @@ public:
 	CEdit edtpcscSHA_04;
 	CEdit edtpcscSHA_05;
 
+	CEdit edtpcscDN;
+
 	CButton btnpcscGet;
 	CButton btnpcscSet;
 
@@ -73,6 +75,9 @@ public:
 
 	CButton btnpcscGetIP;
 	CButton btnpcscSetIP;
+
+	CButton btnpcscGetDN;
+	CButton btnpcscSetDN;
 
 	CButton btnpcscGetSHAList;
 	CButton btnpcscSetSHAList;
@@ -129,4 +134,7 @@ public:
 	afx_msg void OnBnClickedbtnsetshalist();
 	afx_msg void OnBnClickedbtngetip();
 	afx_msg void OnBnClickedbtnsetip();
+	afx_msg void OnBnClickedbtnsetdn();
+	afx_msg void OnBnClickedbtngetdn();
+	afx_msg void OnBnClickedbtnsetdn2();
 };

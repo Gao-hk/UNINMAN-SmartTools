@@ -249,6 +249,8 @@ boolean Loader::Genfirmwarecipher()
 	int addLen;
 	byte P1, P2;
 
+	byte setAddressFlag = 0;
+
 	CSmartToolDlg* pDlg = (CSmartToolDlg*)GetParent()->GetParent();
 
 	UpdateData(TRUE);//从窗口编辑框中读入数据
@@ -332,6 +334,7 @@ boolean Loader::Genfirmwarecipher()
 			else if (str.Mid(0, 9) == _T("[Version:"))
 			{
 				strVer = str;
+				setAddressFlag = 1;
 			}
 			else if (str.Mid(0, 5) == _T("apdu="))
 			{
@@ -343,21 +346,41 @@ boolean Loader::Genfirmwarecipher()
 				//CLA=BX && INS=7X，下载固件数据APDU
 				if (((APDU[0] & 0xF0) == 0xB0) && ((APDU[1] & 0xF0) == 0x70))
 				{
-					if (0x00E0 == APDU[2] * 256 + APDU[3])
-					{ //写入存于地址A固件标志
-						write_boyaST1_APDU("[AppA]" + strVer);
-						write_boyaST1_APDU("apdu=800F00E000");
-						gIndex = 0;
-						write_boyaST1_BIPAPDU("[AppA]" + strVer);
-						write_boyaST1_Firmware("[AppA]" + strVer);
-					}
-					else if (0x0400 == APDU[2] * 256 + APDU[3])
-					{ //写入存于地址B固件标志
-						write_boyaST1_APDU("[AppB]" + strVer);
-						write_boyaST1_APDU("apdu=800F040000");
-						gIndex = 0;
-						write_boyaST1_BIPAPDU("[AppB]" + strVer);
-						write_boyaST1_Firmware("[AppB]" + strVer);
+					if (setAddressFlag) {
+						int startAdress = APDU[2] * 256 + APDU[3];
+						if (0x00E0 == startAdress)
+						{ //写入存于地址A固件标志
+							write_boyaST1_APDU("[AppA]" + strVer);
+							write_boyaST1_APDU("apdu=800F00E000");
+							gIndex = 0;
+							write_boyaST1_BIPAPDU("[AppA]" + strVer);
+							write_boyaST1_Firmware("[AppA]" + strVer);
+						}
+						else if (0x0400 == startAdress)
+						{ //写入存于地址B固件标志
+							write_boyaST1_APDU("[AppB]" + strVer);
+							write_boyaST1_APDU("apdu=800F040000");
+							gIndex = 0;
+							write_boyaST1_BIPAPDU("[AppB]" + strVer);
+							write_boyaST1_Firmware("[AppB]" + strVer);
+						}
+						else if (0x0010 == startAdress)
+						{ //写入存于地址A固件标志
+							write_boyaST1_APDU("[AppA]" + strVer);
+							write_boyaST1_APDU("apdu=800F001000");
+							gIndex = 0;
+							write_boyaST1_BIPAPDU("[AppA]" + strVer);
+							write_boyaST1_Firmware("[AppA]" + strVer);
+						}
+						else if (0x0410 == startAdress)
+						{ //写入存于地址B固件标志
+							write_boyaST1_APDU("[AppB]" + strVer);
+							write_boyaST1_APDU("apdu=800F041000");
+							gIndex = 0;
+							write_boyaST1_BIPAPDU("[AppB]" + strVer);
+							write_boyaST1_Firmware("[AppB]" + strVer);
+						}
+						setAddressFlag = 0;
 					}
 
 #define DATA_OFFSET 7

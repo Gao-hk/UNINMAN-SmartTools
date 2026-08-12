@@ -364,6 +364,22 @@ boolean Loader::Genfirmwarecipher()
 							write_boyaST1_BIPAPDU("[AppB]" + strVer);
 							write_boyaST1_Firmware("[AppB]" + strVer);
 						}
+						//else if (0x0010 == startAdress)
+						//{ //写入存于地址A固件标志
+						//	write_boyaST1_APDU("[AppA]" + strVer);
+						//	write_boyaST1_APDU("apdu=800F001000");
+						//	gIndex = 0;
+						//	write_boyaST1_BIPAPDU("[AppA]" + strVer);
+						//	write_boyaST1_Firmware("[AppA]" + strVer);
+						//}
+						//else if (0x0410 == startAdress)
+						//{ //写入存于地址B固件标志
+						//	write_boyaST1_APDU("[AppB]" + strVer);
+						//	write_boyaST1_APDU("apdu=800F041000");
+						//	gIndex = 0;
+						//	write_boyaST1_BIPAPDU("[AppB]" + strVer);
+						//	write_boyaST1_Firmware("[AppB]" + strVer);
+						//}
 						else if (0x0010 == startAdress)
 						{ //写入存于地址A固件标志
 							write_boyaST1_APDU("[AppA]" + strVer);
@@ -372,10 +388,10 @@ boolean Loader::Genfirmwarecipher()
 							write_boyaST1_BIPAPDU("[AppA]" + strVer);
 							write_boyaST1_Firmware("[AppA]" + strVer);
 						}
-						else if (0x0410 == startAdress)
+						else if (0x0490 == startAdress)
 						{ //写入存于地址B固件标志
 							write_boyaST1_APDU("[AppB]" + strVer);
-							write_boyaST1_APDU("apdu=800F041000");
+							write_boyaST1_APDU("apdu=800F049000");
 							gIndex = 0;
 							write_boyaST1_BIPAPDU("[AppB]" + strVer);
 							write_boyaST1_Firmware("[AppB]" + strVer);

@@ -428,6 +428,12 @@ boolean CSmartToolDlg::GetgAtrCosType(CString &ATR)
 
 	if (0 == lstrcmp(ATR.Mid(26, 14), _T("626F79615F5632")))
 		gAtrCosType = _T("boya_V2");
+	else if (0 == lstrcmp(ATR.Mid(26, 14), _T("6947756172645F")))
+		gAtrCosType = _T("iGuard_");
+	else if (0 == lstrcmp(ATR.Mid(26, 14), _T("4D6F6B615F4857")))
+		gAtrCosType = _T("Moka_HW");
+	else if (0 == lstrcmp(ATR.Mid(26, 14), _T("4D6F6B6153494D")))
+		gAtrCosType = _T("MokaSIM");
 	else if (0 == lstrcmp(ATR.Mid(26, 14), _T("626F796153494D")))
 		gAtrCosType = _T("boyaSIM");
 	else if (0 == lstrcmp(ATR.Mid(26, 14), _T("626F79614C4F44")))

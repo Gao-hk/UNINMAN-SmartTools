@@ -184,7 +184,10 @@ void page2CardInfoDlg::getCardTypeInfo()
 
 	CSmartToolDlg* pDlg = (CSmartToolDlg*)GetParent()->GetParent();
 	//Get Card Type
-if ((pDlg->gAtrCosType == _T("boya_V2")) 
+if ((pDlg->gAtrCosType == _T("boya_V2"))
+	|| (pDlg->gAtrCosType == _T("iGuard_"))
+	|| (pDlg->gAtrCosType == _T("Moka_HW"))
+	|| (pDlg->gAtrCosType == _T("MokaSIM"))
 	|| (pDlg->gAtrCosType == _T("boyaSIM")) 
 	//|| (pDlg->gAtrCosType == _T("boyaLOD"))
 	)
@@ -339,7 +342,12 @@ void page2CardInfoDlg::OnBnClickedbtnGet()//Button£ºGet
 	CSmartToolDlg* pDlg = (CSmartToolDlg*)GetParent()->GetParent();
 
 	//Card Type
-	if ((pDlg->gAtrCosType == _T("boya_V2")) || (pDlg->gAtrCosType == _T("boyaSIM")))
+	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
+		|| (pDlg->gAtrCosType == _T("boyaSIM"))
+	)
 	{
 	}
 	else if (pDlg->gAtrCosType == _T("boyaLOD"))
@@ -545,6 +553,9 @@ void page2CardInfoDlg::OnBnClickedbtnSet()//Button£ºSet
 
 	//Get Card Type
 	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaLOD"))
 		)
@@ -770,7 +781,12 @@ void page2CardInfoDlg::OnBnClickedbtngetver()
 
 
 	//Card Type
-	if ((pDlg->gAtrCosType == _T("boya_V2")) || (pDlg->gAtrCosType == _T("boyaSIM")))
+	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
+		|| (pDlg->gAtrCosType == _T("boyaSIM"))
+	)
 	{
 		//Get COS Ver
 		sAPDU = "9901000206";
@@ -847,7 +863,12 @@ void page2CardInfoDlg::OnBnClickedbtngetsn()
 
 
 	//Card Type
-	if ((pDlg->gAtrCosType == _T("boya_V2")) || (pDlg->gAtrCosType == _T("boyaSIM")))
+	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
+		|| (pDlg->gAtrCosType == _T("boyaSIM"))
+		)
 	{
 	}
 	else if (pDlg->gAtrCosType == _T("boyaLOD"))
@@ -887,6 +908,9 @@ void page2CardInfoDlg::OnBnClickedbtnsetsn()
 
 	//Get Card Type
 	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaLOD"))
 		)
@@ -1016,7 +1040,12 @@ void page2CardInfoDlg::OnBnClickedbtngetshalist()
 	CSmartToolDlg* pDlg = (CSmartToolDlg*)GetParent()->GetParent();
 
 	//Card Type
-	if ((pDlg->gAtrCosType == _T("boya_V2")) || (pDlg->gAtrCosType == _T("boyaSIM")))
+	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
+		|| (pDlg->gAtrCosType == _T("boyaSIM"))
+	)
 	{
 	}
 	else if (pDlg->gAtrCosType == _T("boyaLOD"))
@@ -1204,6 +1233,9 @@ void page2CardInfoDlg::OnBnClickedbtnsetshalist()
 
 	//Get Card Type
 	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaLOD"))
 		)
@@ -1575,7 +1607,12 @@ void page2CardInfoDlg::OnBnClickedbtngetip()
 
 
 	//Card Type
-	if ((pDlg->gAtrCosType == _T("boya_V2")) || (pDlg->gAtrCosType == _T("boyaSIM")))
+	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
+		|| (pDlg->gAtrCosType == _T("boyaSIM"))
+		)
 	{
 	}
 	else if (pDlg->gAtrCosType == _T("boyaLOD"))
@@ -1692,6 +1729,9 @@ void page2CardInfoDlg::OnBnClickedbtnsetip()
 
 	//Get Card Type
 	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaLOD"))
 		)
@@ -1795,6 +1835,9 @@ void page2CardInfoDlg::OnBnClickedbtnsetdn()
 
 	//Get Card Type
 	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaLOD"))
 		)
@@ -1867,7 +1910,12 @@ void page2CardInfoDlg::OnBnClickedbtngetdn()
 
 
 	//Card Type
-	if ((pDlg->gAtrCosType == _T("boya_V2")) || (pDlg->gAtrCosType == _T("boyaSIM")))
+	if ( (pDlg->gAtrCosType == _T("boya_V2")) 
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
+		|| (pDlg->gAtrCosType == _T("boyaSIM"))
+	)
 	{
 	}
 	else if (pDlg->gAtrCosType == _T("boyaLOD"))
@@ -1941,6 +1989,9 @@ void page2CardInfoDlg::OnBnClickedbtnsetdn2()
 
 	//Get Card Type
 	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaLOD"))
 		)

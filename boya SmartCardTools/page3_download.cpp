@@ -86,6 +86,9 @@ void page3downloadDlg::getCardDownloadInfo()
 	{
 		radioFlag = _T("");
 		if ((pDlg->gAtrCosType == _T("boya_V2"))
+			|| (pDlg->gAtrCosType == _T("iGuard_"))
+			|| (pDlg->gAtrCosType == _T("Moka_HW"))
+			|| (pDlg->gAtrCosType == _T("MokaSIM"))
 			|| (pDlg->gAtrCosType == _T("boyaSIM"))
 			|| (pDlg->gAtrCosType == _T("boyaLOD"))
 			)
@@ -702,6 +705,9 @@ void page3downloadDlg::OnBnClickedpage3btnboot()
 
 	//Get Card Type
 	if ((pDlg->gAtrCosType == _T("boya_V2"))
+		|| (pDlg->gAtrCosType == _T("iGuard_"))
+		|| (pDlg->gAtrCosType == _T("Moka_HW"))
+		|| (pDlg->gAtrCosType == _T("MokaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaSIM"))
 		|| (pDlg->gAtrCosType == _T("boyaLOD"))
 		)

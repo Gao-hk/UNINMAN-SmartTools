@@ -1240,8 +1240,8 @@ void page5SetFuncDlg::OnBnClickedpage5clearmccip()
 	gFillOrClearOriginalFlag = FALSE;
 }
 
-#define MaxMenuNum 2
-CString MenuString[MaxMenuNum] = { "安芯卡" ,"SIF卡" };
+#define MaxMenuNum 3
+CString MenuString[MaxMenuNum] = { "安芯卡" ,"SIF卡" ,"SIF" };
 
 void page5SetFuncDlg::LoadMenuList()
 {
